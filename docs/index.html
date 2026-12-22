@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvador Gutierrez, software engineer</title>
+<meta name="description" content="Salvador Gutierrez, senior back-end and full-stack engineer in Guadalajara, Mexico. Playground and portfolio.">
+<style>
+  :root { color-scheme: light dark; --page: #edeff1; --panel: #ffffff; --ink: #171c21; --ink2: #56606a; --line: #c3c9cf; --blue: #2a78d6; --orange: #d9562b; }
+  @media (prefers-color-scheme: dark) { :root { --page: #14181c; --panel: #1d2328; --ink: #eef1f3; --ink2: #a5afb8; --line: #3b444c; --blue: #5a9cec; --orange: #f0784e; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { overflow-x: clip; }
+  h1, h2, h3, p, ul, dl, dd { margin: 0; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  h1 { font-size: clamp(56px, 15.5vw, 232px); line-height: .92; font-weight: 680; letter-spacing: -0.045em; }
+  h1 span { display: block; width: max-content; will-change: transform; }
+  h2 { font-size: clamp(40px, 7vw, 88px); line-height: 1; font-weight: 660; letter-spacing: -0.035em; }
+  h3 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; font-weight: 620; letter-spacing: -0.015em; }
+  .go { font-weight: 600; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  a.go:hover, a:hover .go { text-decoration-thickness: 5px; }
+  a:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; border-radius: 3px; }
+
+  /* Opening: the two halves of the name drift apart as it scrolls away */
+  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 5vh, 56px); padding: 84px 0 40px; }
+  .hero h1 { margin-left: max(24px, (100% - 1120px) / 2); }
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; font-size: 20px; }
+  .links { display: flex; gap: 28px; }
+
+  /* Projects: a collapsed menu in the corner, always at hand */
+  .menu { position: fixed; z-index: 5; top: 16px; left: 16px; display: flex; align-items: center; height: 46px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .menu:hover { border-color: var(--ink2); }
+  .menu svg { width: 18px; height: 18px; }
+  .menu span { overflow: hidden; max-width: 110px; padding-left: 10px; transition: max-width .25s, padding .25s, opacity .2s; }
+  .menu.small span { max-width: 0; padding-left: 0; opacity: 0; }
+  .menu:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  #projects { position: fixed; inset: 70px auto auto 16px; width: min(380px, 100vw - 32px); max-height: calc(100dvh - 86px); overflow-y: auto; margin: 0; padding: 8px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgb(0 0 0 / .16); }
+  #projects ul { list-style: none; padding: 0; }
+  .project { display: block; padding: 10px; border-radius: 5px; text-decoration: none; }
+  .project:hover { background: var(--page); }
+  .project:focus-visible { outline-offset: -3px; }
+  .project h3 { margin-top: 12px; }
+  .project p { color: var(--ink2); font-size: 16px; margin: 4px 0 8px; }
+  .board { position: relative; aspect-ratio: 16 / 9; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+  .board svg { display: block; width: 100%; height: 100%; }
+  .board output { position: absolute; left: 10px; top: 6px; color: var(--ink2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .trace { fill: none; stroke: var(--blue); stroke-width: 2; opacity: .35; }
+  .you { fill: var(--blue); }
+  .zone { fill: var(--orange); opacity: .13; }
+  .guess { stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 7 5; fill: none; }
+  .ring { fill: var(--panel); stroke: var(--orange); stroke-width: 4; }
+
+  /* Career: the dot follows the scroll, the ring forecasts it */
+  .career { position: relative; padding: 18vh 0 6vh; }
+  .career > h2, .career > .note, .stop { margin-left: clamp(56px, 25vw, 300px); }
+  .career > .note { color: var(--ink2); max-width: 34em; margin-top: 18px; }
+  .career > h2 + .stop, .note + .stop { margin-top: 12vh; }
+  .career > .stop + h2 { margin-top: 18vh; }
+  .stop { max-width: 640px; }
+  .stop + .stop { margin-top: 14vh; }
+  .stop > p { color: var(--ink2); }
+  .stop .when { color: var(--ink); font-size: clamp(28px, 4.4vw, 52px); line-height: 1.1; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+  .stop h3 + p { margin-top: 4px; }
+  .stop ul { margin-top: 16px; padding-left: 20px; }
+  .stop li + li { margin-top: 8px; }
+  .stop li::marker { color: var(--ink2); }
+  #thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  #thread .rail { fill: none; stroke: var(--line); stroke-width: 2; }
+  #thread .done { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
+  #thread .node { fill: var(--page); stroke: var(--line); stroke-width: 3; }
+  #thread .node.on { fill: var(--blue); stroke: var(--blue); }
+
+  .skills { padding: 14vh 0; }
+  .skills dl { margin-top: 5vh; }
+  .skill { padding: 26px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 220px 1fr; gap: 4px 32px; }
+  .skill dt { color: var(--ink2); padding-top: .35em; }
+  .skill dd { font-size: clamp(22px, 3vw, 34px); line-height: 1.3; letter-spacing: -0.015em; }
+
+  .end { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .end h2 { line-height: 1.3; }
+  .end h2 a { text-decoration-color: var(--orange); text-decoration-thickness: .06em; text-underline-offset: .14em; }
+  .end h2 a:hover { text-decoration-thickness: .12em; }
+  .end p { color: var(--ink2); }
+
+  /* Only while the page moves. Without scripts, or for people who ask for less motion, everything simply stands still. */
+  .moves [data-rise], .moves [data-slide] { will-change: transform, opacity; }
+  html:not(.moves) #thread, html:not(.moves) .note, html:not(.moves) .board output { display: none; }
+  html:not(.moves) .career > h2, html:not(.moves) .stop { margin-left: 0; }
+  @media (max-width: 720px) {
+    body { font-size: 17px; }
+    .intro, .skill { grid-template-columns: 1fr; }
+    .intro { font-size: 18px; }
+  }
+</style>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('moves');</script>
+</head>
+<body>
+<button class="menu" id="menu" popovertarget="projects" aria-label="Projects"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 3h16M1 9h16M1 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Projects</span></button>
+<nav id="projects" popover aria-label="Projects">
+  <ul>
+    <!-- One <li> per project -->
+    <li><a class="project" href="Howpredictableareu/">
+      <div class="board" id="board"><svg viewBox="0 0 480 300" aria-hidden="true">
+          <path class="trace" d="M426 99 L419 77 L398 61 L363 53 L319 53 L270 62 L224 78 L185 100 L155 126 L137 155 L128 183 L125 209 L124 229 L120 242 L113 248 L102 245 L90 234 L82 216 L81 192 L91 164 L115 135 L151 108 L198 84 L248 66"/>
+          <circle class="you" cx="426" cy="99" r="6" opacity="0.20"/>
+          <circle class="you" cx="419" cy="77" r="6" opacity="0.23"/>
+          <circle class="you" cx="398" cy="61" r="6" opacity="0.27"/>
+          <circle class="you" cx="363" cy="53" r="6" opacity="0.30"/>
+          <circle class="you" cx="319" cy="53" r="6" opacity="0.34"/>
+          <circle class="you" cx="270" cy="62" r="6" opacity="0.37"/>
+          <circle class="you" cx="224" cy="78" r="6" opacity="0.41"/>
+          <circle class="you" cx="185" cy="100" r="6" opacity="0.44"/>
+          <circle class="you" cx="155" cy="126" r="6" opacity="0.48"/>
+          <circle class="you" cx="137" cy="155" r="6" opacity="0.51"/>
+          <circle class="you" cx="128" cy="183" r="6" opacity="0.55"/>
+          <circle class="you" cx="125" cy="209" r="6" opacity="0.58"/>
+          <circle class="you" cx="124" cy="229" r="6" opacity="0.62"/>
+          <circle class="you" cx="120" cy="242" r="6" opacity="0.65"/>
+          <circle class="you" cx="113" cy="248" r="6" opacity="0.69"/>
+          <circle class="you" cx="102" cy="245" r="6" opacity="0.72"/>
+          <circle class="you" cx="90" cy="234" r="6" opacity="0.76"/>
+          <circle class="you" cx="82" cy="216" r="6" opacity="0.79"/>
+          <circle class="you" cx="81" cy="192" r="6" opacity="0.83"/>
+          <circle class="you" cx="91" cy="164" r="6" opacity="0.86"/>
+          <circle class="you" cx="115" cy="135" r="6" opacity="0.90"/>
+          <circle class="you" cx="151" cy="108" r="6" opacity="0.93"/>
+          <circle class="you" cx="198" cy="84" r="6" opacity="0.97"/>
+          <circle class="you" cx="248" cy="66" r="9" opacity="1.00"/>
+          <circle class="zone" cx="298" cy="48" r="44"/><path class="guess" d="M248 66 L298 48"/><circle class="ring" cx="298" cy="48" r="10"/>
+    </svg><output id="tally" aria-hidden="true"></output></div>
+      <h3>How predictable are you?</h3>
+      <p>Draw a line with your mouse or finger. Ten models forecast where it goes next, then tell you how predictable you are.</p>
+      <span class="go">Try it</span>
+    </a></li>
+  </ul>
+</nav>
+<main>
+  <header class="hero">
+    <h1 aria-label="Salvador Gutierrez"><span aria-hidden="true">Salvador</span><span aria-hidden="true">Gutierrez</span></h1>
+    <div class="intro wrap">
+      <p>I'm a senior back-end and full-stack engineer with more than 10 years of experience building web platforms in Python and JavaScript. I like to own a feature from end to end: API design, interface, database, tests and deployment.</p>
+      <p>I'm based in Guadalajara, Mexico, and open to remote or hybrid work.</p>
+      <p class="links"><a class="go" href="https://www.linkedin.com/in/salvador-g-55831667" rel="me">LinkedIn</a><a class="go" href="https://github.com/sallasallas" rel="me">GitHub</a></p>
+    </div>
+  </header>
+
+  <section class="career wrap" id="career">
+    <svg id="thread" aria-hidden="true"></svg>
+    <h2>Experience</h2>
+    <p class="note">The blue dot is your scroll. The orange ring forecasts where it goes next.</p>
+    <article class="stop" data-rise><p class="when">Jan 2022 – Mar 2026</p><h3>Senior Software Engineer, Oracle</h3>
+      <p>Agile team of nine</p>
+      <ul>
+        <li>Developed and maintained back-end and front-end features for the web platform that manages and configures more than 30,000 Exadata racks.</li>
+        <li>Built an automated access-control feature that manages SSH keys across more than 10,000 Linux and Exadata nodes, cutting provisioning from days to hours.</li>
+        <li>Added automated unit tests to the Jenkins CI/CD pipeline, shortening the test and release cycle from weeks to days.</li>
+        <li>Designed the interface and server logic of a REST API client that automatically tracks hundreds of node issues.</li>
+        <li>Built, as sole developer, a dashboard platform in Oracle APEX and SQL that visualizes the main platform's data.</li>
+      </ul></article>
+    <article class="stop" data-rise><p class="when">2020 – 2022</p><h3>Full-Stack Web Developer, SEAJAL / SESAJ</h3>
+      <p>Anti-corruption civic organization, team of three</p>
+      <ul>
+        <li>Co-built seajal.org from scratch, from the Linux server to the Django back end and responsive interface. The site reached about 577,000 visits.</li>
+        <li>Built SiDECLARA, a ready-to-install web app that generates tax-declaration files, with more than 150 installations.</li>
+      </ul></article>
+    <article class="stop" data-rise><p class="when">2012 – 2020</p><h3>Developer and IT Administrator</h3>
+      <p>Freelance</p>
+      <ul>
+        <li>Built web and data solutions for five companies and handled about 15 ERP implementations (CONTPAQi and KeplerERP).</li>
+        <li>Administered Linux and Windows servers, and automated operations with Bash and PowerShell.</li>
+      </ul></article>
+    <article class="stop" data-rise><p class="when">2010 – 2016</p><h3>Technology and Math Teacher</h3>
+      <p>Several institutions</p>
+      <ul>
+        <li>Taught Calculus I and II, operating systems, networking and hardware.</li>
+      </ul></article>
+    <h2>Education</h2>
+    <article class="stop" data-rise><p class="when">2026</p><h3>MS in Artificial Intelligence, Universidad Da Vinci (UDAVINCI)</h3>
+      <p>Coursework completed, degree in process</p></article>
+    <article class="stop" data-rise><p class="when">2006 – 2010</p><h3>BS in Computer Engineering, Universidad de Guadalajara</h3></article>
+  </section>
+
+  <section class="skills wrap">
+    <h2>Skills</h2>
+    <dl>
+    <div class="skill" data-slide><dt>Back end</dt><dd><p>Python, Django, Django REST Framework, Node.js, REST APIs, WebSockets, Celery, RabbitMQ</p></dd></div>
+    <div class="skill" data-slide><dt>Front end</dt><dd><p>JavaScript, React, jQuery, responsive interfaces, Oracle APEX</p></dd></div>
+    <div class="skill" data-slide><dt>Databases</dt><dd><p>Oracle, MySQL, SQL, data modeling</p></dd></div>
+    <div class="skill" data-slide><dt>Testing and DevOps</dt><dd><p>pytest, Selenium, Jenkins, Docker, Git, Linux, Bash</p></dd></div>
+    <div class="skill" data-slide><dt>AI</dt><dd><p>LLM integration, retrieval-augmented generation (RAG), Ollama</p></dd></div>
+    </dl>
+  </section>
+
+  <footer class="end wrap">
+    <p>Open to remote or hybrid work.</p>
+    <h2>Find me on <a href="https://www.linkedin.com/in/salvador-g-55831667" rel="me">LinkedIn</a> or <a href="https://github.com/sallasallas" rel="me">GitHub</a></h2>
+  </footer>
+</main>
+
+<script>
+if (document.documentElement.classList.contains('moves')) {
+  const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = p => 1 - (1 - p) ** 3;
+  const words = [...document.querySelectorAll('h1 span')], intro = document.querySelector('.intro'), menu = $('menu'), projects = $('projects');
+  const board = $('board'), tally = $('tally'), career = $('career'), thread = $('thread');
+  const movers = [...document.querySelectorAll('[data-rise], [data-slide]')].map((el, i) => ({ el, side: 'slide' in el.dataset ? (i % 2 ? 1 : -1) : 0 }));
+  const topOf = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };        // offsets ignore the transforms
+  let vh, max, wide, careerTop, spots = [], boardW, boardH, path, drawn, nodes = [], long, shown = scrollY, drift = 0, lastY = scrollY, lastT = 0, running = false;
+
+  /* The board: a path over the whole board, and at each step the simplest forecast, that the last move repeats */
+  const STEPS = 46;
+  function drawBoard(p) {
+    const n = clamp(Math.round(p * STEPS), 2, STEPS), i = n - 1, last = spots[i], before = spots[i - 1];
+    const next = [2 * last[0] - before[0], 2 * last[1] - before[1]], reach = Math.min(boardW, boardH) * 0.1;
+    let hits = 0;
+    for (let k = 2; k < n; k++) hits += Math.hypot(2 * spots[k - 1][0] - spots[k - 2][0] - spots[k][0], 2 * spots[k - 1][1] - spots[k - 2][1] - spots[k][1]) <= reach;
+    const f = v => v.toFixed(1);
+    board.querySelector('svg').innerHTML = `<path class="trace" d="M${spots.slice(0, n).map(s => s.map(f).join(' ')).join('L')}"/>`
+      + spots.slice(0, n).map((s, k) => `<circle class="you" cx="${f(s[0])}" cy="${f(s[1])}" r="${k === i ? 6 : 3.5}" opacity="${Math.max(0.18, 1 - (i - k) / 22).toFixed(2)}"/>`).join('')
+      + `<circle class="zone" cx="${f(next[0])}" cy="${f(next[1])}" r="${f(reach)}"/><path class="guess" d="M${f(last[0])} ${f(last[1])}L${f(next[0])} ${f(next[1])}"/><circle class="ring" cx="${f(next[0])}" cy="${f(next[1])}" r="7"/>`;
+    tally.textContent = n > 2 ? `Forecasts that hit: ${hits} of ${n - 2}` : '';
+  }
+
+  /* The path draws itself each time the menu opens */
+  projects.addEventListener('toggle', e => {
+    if (e.newState !== 'open') return;
+    boardW = board.clientWidth; boardH = board.clientHeight;
+    const svg = board.querySelector('svg'); svg.setAttribute('viewBox', `0 0 ${boardW} ${boardH}`);
+    // A smooth loop, then straight moves with sharp turns, which this forecast cannot see coming
+    const loop = Array.from({ length: 21 }, (_, i) => { const a = 0.35 + i * 0.17; return [0.5 + 0.35 * Math.cos(a) + 0.08 * Math.sin(a * 2.7), 0.52 - 0.34 * Math.sin(a * 1.55)]; });
+    const turns = [loop.at(-1), [0.52, 0.72], [0.62, 0.24], [0.76, 0.8], [0.9, 0.42], [0.7, 0.5]];
+    const sharp = turns.slice(1).flatMap((q, k) => Array.from({ length: 5 }, (_, i) => turns[k].map((v, d) => v + (q[d] - v) * (i + 1) / 5)));
+    spots = [...loop, ...sharp].map(([x, y]) => [x * boardW, y * boardH]);
+    const start = performance.now();
+    const step = now => { const p = clamp((now - start) / 3500, 0, 1); drawBoard(p); if (p < 1 && projects.matches(':popover-open')) requestAnimationFrame(step); };
+    drawBoard(0); requestAnimationFrame(step);
+  });
+
+  /* The thread: one line through every stop. y only grows, so a height on the page has one place on the line */
+  function drawThread() {
+    const W = career.offsetWidth, H = career.offsetHeight, room = clamp(innerWidth * 0.25, 56, 300), left = room > 120 ? 24 : 10, right = room - (room > 120 ? 70 : 24);
+    const stops = [...career.querySelectorAll('.stop')].map((el, i) => [i % 2 ? left : right, el.offsetTop + 26]);
+    const pts = [[right, 0], [left, career.querySelector('h2').offsetTop + 40], ...stops, [(left + right) / 2, H]];
+    let d = `M${pts[0]}`;
+    for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [x, y] = pts[i], m = (b + y) / 2; d += `C${a} ${m} ${x} ${m} ${x} ${y}`; }
+    thread.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    thread.innerHTML = `<path class="rail" d="${d}"/><path class="done" d="${d}"/>${stops.map(s => `<circle class="node" cx="${s[0]}" cy="${s[1]}" r="8"/>`).join('')}
+      <path class="guess"/><circle class="zone" r="30"/><circle class="ring" r="9"/><circle class="you" r="11"/>`;
+    path = thread.querySelector('.rail'); drawn = thread.querySelector('.done'); long = path.getTotalLength();
+    drawn.style.strokeDasharray = long;
+    nodes = [...thread.querySelectorAll('.node')].map((el, i) => ({ el, y: stops[i][1] }));
+  }
+  function along(y) {                                      // how far along the line it reaches the height y
+    let a = 0, b = long;
+    for (let i = 0; i < 16; i++) { const m = (a + b) / 2; path.getPointAtLength(m).y < y ? a = m : b = m; }
+    return b;
+  }
+
+  function measure() {
+    vh = innerHeight; wide = document.documentElement.clientWidth; max = document.documentElement.scrollHeight - vh;
+    careerTop = topOf(career);
+    for (const m of movers) {                              // near the end of the page there is less scroll left, so finish in time
+      const top = topOf(m.el); m.to = Math.min(top - vh * 0.62, max); m.from = Math.min(top - vh * 0.98, m.to - 1);
+    }
+    drawThread(); paint();
+  }
+
+  function paint() {
+    const y = shown, out = clamp(y / vh, 0, 1);
+    words[0].style.transform = `translateX(${-out * wide * 0.45}px)`; words[1].style.transform = `translateX(${out * wide * 0.55}px)`;
+    intro.style.transform = `translateY(${-out * 90}px)`; intro.style.opacity = clamp(1.5 - out * 2.2, 0, 1);
+    menu.classList.toggle('small', y > vh * 0.35);          // only the icon once the reading starts
+    for (const m of movers) {
+      const q = ease(clamp((y - m.from) / (m.to - m.from), 0, 1));
+      m.el.style.opacity = q; m.el.style.transform = q === 1 ? '' : m.side ? `translateX(${m.side * (1 - q) * wide * 0.22}px)` : `translateY(${(1 - q) * 110}px)`;
+    }
+    const H = career.offsetHeight, at = clamp(y + vh * 0.6 - careerTop, 0, H), then = clamp(at + drift, 0, H);
+    if (y > careerTop - vh * 1.5 && y < careerTop + H + vh * 0.5) {
+      const s = along(at), here = path.getPointAtLength(s), next = path.getPointAtLength(along(then));
+      drawn.style.strokeDashoffset = long - s;
+      thread.querySelector('.you').setAttribute('transform', `translate(${here.x} ${here.y})`);
+      for (const c of ['.zone', '.ring']) thread.querySelector(c).setAttribute('transform', `translate(${next.x} ${next.y})`);
+      thread.querySelector('.guess').setAttribute('d', `M${here.x} ${here.y}L${next.x} ${next.y}`);
+      for (const n of nodes) n.el.classList.toggle('on', n.y <= at + 1);
+    }
+  }
+
+  /* The dot trails the scroll a little. The forecast says the current speed goes on for another 0.35 seconds */
+  function frame(now) {
+    const dt = clamp(now - lastT, 1, 300); lastT = now;
+    shown += (scrollY - shown) * (1 - Math.exp(-dt / 70)); if (Math.abs(scrollY - shown) < 0.3) shown = scrollY;
+    const speed = (shown - lastY) / dt; lastY = shown;
+    drift += (clamp(speed * 350, -vh * 0.4, vh * 0.4) - drift) * (1 - Math.exp(-dt / 110)); if (shown === scrollY && Math.abs(drift) < 0.5) drift = 0;
+    paint();
+    if (shown !== scrollY || drift) requestAnimationFrame(frame); else running = false;
+  }
+  function wake() { if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(frame); } }
+  addEventListener('scroll', wake, { passive: true });
+  let size = '';                                           // phones change only the height when their address bar hides, which should not make the page jump
+  addEventListener('resize', () => { const s = innerWidth + (innerWidth > 720 ? 'x' + innerHeight : ''); if (s !== size) { size = s; measure(); } });
+  addEventListener('load', () => { shown = lastY = scrollY; measure(); });
+  measure();
+}
+</script>
+</body>
+</html>
